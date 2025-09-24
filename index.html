@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        display: flex;
+        flex-direction: column-reverse;
+        height: 100%;
+    }
+    button{
+    }
+</style>
+<body>
+    <button onclick="sendReq()">Send Req</button>
+    <div id="resdiv"></div>
+
+    
+</body>
+<script>
+    function sendReq(){
+            const url = 'https://api.ridemoviapp.com/partner-integrator/partner/tper-coupon';
+            var resdiv = document.getElementById("resdiv");
+            const payload = {
+                "name": "Simone",
+                "surname": "Rea",
+                "birthDate": "20060124",
+                "providerId": "51352220",
+                "email": "hheh47660@gmail.com",
+                "mobileNo": "393200680442"
+            };
+
+            // Note: Many headers (like Sec-Ch-Ua, Accept-Language, User-Agent, etc.) 
+            // are typically set by the browser and cannot be manually set or overridden
+            // when using the standard fetch API in a web browser environment due to security restrictions.
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    // Content-Type is essential for the server to correctly parse the JSON body
+                    'Content-Type': 'application/json', 
+                    // Accept header tells the server what kind of response the client expects
+                    'Accept': 'application/json, text/plain, */*',
+                    // Origin and Referer are often managed by the browser, but are included 
+                    // here for completeness where possible/if running in a Node.js environment
+                    'Origin': 'https://tper.ridemoviapp.com',
+                    'Referer': 'https://tper.ridemoviapp.com/'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                // Check if the request was successful (status 200-299)
+                if(!response.ok){
+                    resdiv.style.color = "red";
+                }
+                return response.json();
+                
+            })
+            .then(data => {
+                // Handle the successful response data here
+                console.log('Success:', data);
+                resdiv.innerText = JSON.stringify(data);
+
+            })
+            .catch(error => {
+                // Handle any errors that occurred during the fetch operation
+                console.error('There was a problem with the fetch operation:', error);
+            });
+        }
+</script>
+</html>
